@@ -5,6 +5,7 @@ import Seo from '../components/Seo';
 import SolutionCrossLinks from '../components/SolutionCrossLinks';
 import DashboardHero, { AgentAttentionPanel } from '../components/productui/DashboardHero';
 import { RecordsScene, MatchScene, AccountsScene, ReportsScene, DocsScene, FloatingPreviews, ChatbotScene } from '../components/productui/moduleScenes';
+import { PhoneDashboard, PhoneMatch, PhoneChat, TabletWorkspace } from '../components/productui/MobileTabletScenes';
 import { baseSchemas, webPageSchema, breadcrumbSchema } from '../lib/seo';
 
 const clientLogos = [
@@ -367,6 +368,56 @@ export default function Home() {
               Product interfaces shown are illustrative mockups with sample data — not real customer information.
             </p>
           </Reveal>
+        </div>
+      </section>
+
+      {/* ===== Mobile & Tablet ===== */}
+      <section className="relative py-24 lg:py-32 overflow-hidden">
+        <div className="absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-brand-yellow opacity-[0.06] blur-3xl" aria-hidden />
+        <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-2xl text-center">
+            <Reveal>
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">Minchi Business on the go</span>
+            </Reveal>
+            <Reveal delay={1}>
+              <h2 className="mt-5 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-navy-800">
+                Your business, in your pocket.
+              </h2>
+            </Reveal>
+            <Reveal delay={2}>
+              <p className="mt-6 text-lg text-navy-500 leading-relaxed">
+                Check balances, review transactions, confirm matches and ask Minchi AI — from your phone or tablet, wherever your day takes you.
+              </p>
+            </Reveal>
+          </div>
+
+          <div className="mt-16 grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+            <Reveal>
+              <div className="relative flex items-end justify-center gap-0 sm:gap-6">
+                <PhoneDashboard />
+                <PhoneMatch />
+                <PhoneChat />
+              </div>
+              <p className="mt-6 text-center text-xs text-navy-300">Mobile screens shown are illustrative concepts with sample data.</p>
+            </Reveal>
+            <div>
+              <Reveal>
+                <TabletWorkspace />
+              </Reveal>
+              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                {["Check your position between tasks", "Review and confirm matches anywhere", "Ask Minchi AI on the move", "Everything syncs with your workspace"].map((t, i) => (
+                  <Reveal key={t} delay={((i % 2) + 1) as 1 | 2}>
+                    <div className="flex items-start gap-3 rounded-2xl border border-navy-100 bg-white px-5 py-4">
+                      <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-navy-50">
+                        <Check className="h-3 w-3 text-navy-800" />
+                      </span>
+                      <span className="text-sm text-navy-700">{t}</span>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

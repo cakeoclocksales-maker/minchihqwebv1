@@ -12,7 +12,7 @@ interface UiShellProps {
  */
 export default function UiShell({ title = 'Minchi Business', children, className = '', toolbar }: UiShellProps) {
   return (
-    <div className={`ui-shell text-left ${className}`}>
+    <div className={`ui-shell text-left h-full ${className}`}>
       <div className="ui-titlebar">
         <span className="ui-dot" />
         <span className="ui-dot" />

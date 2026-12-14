@@ -27,7 +27,7 @@ export default function DashboardHero() {
         </div>
 
         {/* Income vs expense chart */}
-        <div className="card-in ui-d2 rounded-xl border border-navy-100 bg-white p-3.5">
+        <div className="card-in ui-d2 h-full rounded-xl border border-navy-100 bg-white p-3.5">
           <div className="flex items-center justify-between">
             <p className="text-[10px] font-semibold uppercase tracking-wider text-navy-400">Cash flow</p>
             <span className="text-[9px] font-medium text-navy-300">Illustrative</span>
@@ -41,7 +41,7 @@ export default function DashboardHero() {
         </div>
 
         {/* Account balances */}
-        <div className="card-in ui-d3 rounded-xl border border-navy-100 bg-white p-3.5">
+        <div className="card-in ui-d3 h-full rounded-xl border border-navy-100 bg-white p-3.5">
           <p className="text-[10px] font-semibold uppercase tracking-wider text-navy-400">Account balances</p>
           <div className="mt-3 space-y-2.5">
             {[
@@ -73,7 +73,7 @@ export default function DashboardHero() {
         </div>
 
         {/* Reconciliation status */}
-        <div className="card-in ui-d5 rounded-xl border border-navy-100 bg-white p-3.5">
+        <div className="card-in ui-d5 h-full rounded-xl border border-navy-100 bg-white p-3.5">
           <div className="flex items-center justify-between">
             <p className="text-[10px] font-semibold uppercase tracking-wider text-navy-400">Reconciliation</p>
             <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[9px] font-semibold text-amber-600">1 to review</span>
@@ -84,7 +84,7 @@ export default function DashboardHero() {
         </div>
 
         {/* Notifications */}
-        <div className="card-in ui-d6 rounded-xl border border-navy-100 bg-white p-3.5">
+        <div className="card-in ui-d6 h-full rounded-xl border border-navy-100 bg-white p-3.5">
           <p className="text-[10px] font-semibold uppercase tracking-wider text-navy-400">Notifications</p>
           <div className="mt-2.5 space-y-2">
             <div className="flex items-start gap-2 rounded-lg bg-amber-50 px-2.5 py-2">

@@ -113,9 +113,9 @@ export function MatchScene() {
             </div>
           </div>
           {/* SVG connectors between the two sides (desktop only) */}
-          <svg className="pointer-events-none absolute inset-0 hidden h-full w-full sm:block" aria-hidden>
-            <line x1="50%" y1="38%" x2="50%" y2="38%" className="match-line" stroke="#10b981" strokeWidth="1.5" />
-            <line x1="50%" y1="72%" x2="50%" y2="72%" className="match-line" stroke="#10b981" strokeWidth="1.5" />
+          <svg className="pointer-events-none absolute inset-0 hidden h-full w-full sm:block" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
+            <line x1="49.4" y1="34" x2="50.6" y2="34" className="match-line" stroke="#10b981" strokeWidth="0.8" vectorEffect="non-scaling-stroke" />
+            <line x1="49.4" y1="67" x2="50.6" y2="67" className="match-line" stroke="#10b981" strokeWidth="0.8" vectorEffect="non-scaling-stroke" />
           </svg>
         </div>
         <p className="mt-3 rounded-lg bg-navy-50 px-3 py-2 text-[10px] leading-snug text-navy-500">
@@ -257,7 +257,7 @@ export function DocsScene() {
 export function FloatingPreviews() {
   return (
     <>
-      <div className="absolute -left-6 top-16 hidden w-44 lg:block animate-float-slow">
+      <div className="absolute -left-4 xl:-left-10 top-14 hidden w-40 scale-90 xl:scale-100 lg:block animate-float-slow">
         <UiShell title="Match">
           <div className="space-y-1.5 p-3">
             <div className="flex items-center justify-between rounded-lg border border-emerald-200 bg-emerald-50/60 px-2.5 py-1.5">
@@ -271,7 +271,7 @@ export function FloatingPreviews() {
           </div>
         </UiShell>
       </div>
-      <div className="absolute -right-8 top-28 hidden w-44 lg:block animate-float-medium">
+      <div className="absolute -right-4 xl:-right-12 top-24 hidden w-40 scale-90 xl:scale-100 lg:block animate-float-medium">
         <UiShell title="Accounts">
           <div className="space-y-1.5 p-3">
             {[['Business Bank', '$22,400'], ['Digital Wallet', '$1,890']].map(([n, v]) => (
@@ -283,7 +283,7 @@ export function FloatingPreviews() {
           </div>
         </UiShell>
       </div>
-      <div className="absolute -right-4 bottom-10 hidden w-48 lg:block animate-float-slow">
+      <div className="absolute -right-2 xl:-right-6 bottom-6 hidden w-44 scale-90 xl:scale-100 lg:block animate-float-slow">
         <UiShell title="Docs">
           <div className="space-y-1.5 p-3">
             {['Invoice — Fresh Foods', 'Utilities — November'].map((d) => (
@@ -292,6 +292,15 @@ export function FloatingPreviews() {
                 <span className="truncate text-[10px] font-medium text-navy-700">{d}</span>
               </div>
             ))}
+          </div>
+        </UiShell>
+      </div>
+      <div className="absolute -left-2 xl:-left-8 bottom-16 hidden w-40 scale-90 xl:scale-100 lg:block animate-float-medium">
+        <UiShell title="Reports">
+          <div className="p-3">
+            <div className="h-12">
+              <MiniBarChart bars={[40, 62, 48, 80, 58, 92]} delayBase={1.4} />
+            </div>
           </div>
         </UiShell>
       </div>
