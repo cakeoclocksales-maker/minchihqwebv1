@@ -46,6 +46,13 @@ export default {
         'orbit': 'orbit 20s linear infinite',
         'orbit-reverse': 'orbit-reverse 25s linear infinite',
         'chat-in': 'chat-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both',
+        'row-in': 'row-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both',
+        'card-in': 'card-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both',
+        'grow-bar': 'grow-bar 1.2s cubic-bezier(0.16, 1, 0.3, 1) both',
+        'grow-ring': 'grow-ring 1.4s cubic-bezier(0.16, 1, 0.3, 1) both',
+        'typing-dot': 'typing-dot 1.2s ease-in-out infinite',
+        'ping-dot': 'ping-dot 2s cubic-bezier(0, 0, 0.2, 1) infinite',
+        'fade-swap': 'fade-swap 8s ease-in-out infinite',
       },
       keyframes: {
         'flow-dash': {
@@ -108,6 +115,35 @@ export default {
         'chat-in': {
           '0%': { opacity: '0', transform: 'translateY(12px) scale(0.97)' },
           '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+        },
+        'row-in': {
+          '0%': { opacity: '0', transform: 'translateX(-14px)' },
+          '100%': { opacity: '1', transform: 'translateX(0)' },
+        },
+        'card-in': {
+          '0%': { opacity: '0', transform: 'translateY(16px) scale(0.98)' },
+          '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+        },
+        'grow-bar': {
+          '0%': { transform: 'scaleY(0)' },
+          '100%': { transform: 'scaleY(1)' },
+        },
+        'grow-ring': {
+          '0%': { strokeDashoffset: 'var(--ring-len, 100)' },
+          '100%': { strokeDashoffset: 'var(--ring-target, 30)' },
+        },
+        'typing-dot': {
+          '0%, 60%, 100%': { transform: 'translateY(0)', opacity: '0.4' },
+          '30%': { transform: 'translateY(-4px)', opacity: '1' },
+        },
+        'ping-dot': {
+          '0%': { transform: 'scale(1)', opacity: '0.6' },
+          '75%, 100%': { transform: 'scale(2.2)', opacity: '0' },
+        },
+        'fade-swap': {
+          '0%, 12%': { opacity: '0', transform: 'translateY(10px)' },
+          '20%, 78%': { opacity: '1', transform: 'translateY(0)' },
+          '88%, 100%': { opacity: '0', transform: 'translateY(-10px)' },
         },
       },
     },
