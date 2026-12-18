@@ -139,6 +139,25 @@
   background: linear-gradient(90deg, rgba(255, 92, 26, 0.14), rgba(255, 203, 1, 0.12));
   box-shadow: inset 3px 0 0 #FF5C1A;
 }
+.performance-tablet-content {
+  width: 119.05%;
+  height: 119.05%;
+  transform: scale(0.84);
+  transform-origin: top left;
+}
+@media (max-width: 639px) {
+  .performance-tablet-content {
+    width: 192.31%;
+    height: 192.31%;
+    transform: scale(0.52);
+  }
+  .performance-phone-frame {
+    width: 192.31%;
+    height: 192.31%;
+    transform: scale(0.52);
+    transform-origin: top left;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .performance-card-in,
   .hero-chart-line {
