@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import {
   ArrowRight, Building2, Check, Coffee, Hotel, Shirt, Waves, UtensilsCrossed,
-  Globe2, Sparkles, Thermometer,
+  Globe2, Sparkles, Link2,
 } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
@@ -98,9 +98,9 @@ const journeySteps = [
   },
   {
     num: '07',
-    label: 'Watch',
-    title: 'Sensors keep watch — day and night.',
-    body: 'In the kitchens, cold rooms and guest areas, Minchi IoT sensors watch temperatures, doors and energy around the clock. When a fridge drifts out of range at 3 a.m., the right staff member knows immediately — before anything is lost.',
+    label: 'Connect',
+    title: 'Business systems join the headquarters.',
+    body: 'Where a relevant integration has been developed and supported, Minchi APIs enable information and documents to flow from external business systems into the same MinchiHQ headquarters.',
   },
 ];
 
@@ -122,8 +122,8 @@ const collaboration = [
     body: 'Minchi AI turns the organised data into instant, plain-language answers for every decision.',
   },
   {
-    title: 'Sensors watch',
-    body: 'Minchi IoT monitors the physical business — cold rooms, energy, equipment — and alerts the team the moment something needs attention.',
+    title: 'Systems connect',
+    body: 'Minchi APIs connect supported external business systems and applications with the information managed in MinchiHQ.',
   },
 ];
 
@@ -154,10 +154,10 @@ const plainParts = [
     who: 'Who it is for: your decisions',
   },
   {
-    name: 'Minchi IoT',
-    plain: 'Sensors that never sleep',
-    body: 'Connected sensors watch fridges, cold rooms, energy and equipment around the clock — and alert your team before a small issue becomes a real loss.',
-    who: 'Who it is for: your premises & equipment',
+    name: 'Minchi APIs',
+    plain: 'Your systems, connected',
+    body: 'Enterprise connectivity that brings supported business information and documents from external platforms into your MinchiHQ headquarters.',
+    who: 'Who it is for: businesses with connected systems',
   },
 ];
 
@@ -233,14 +233,14 @@ export default function How() {
     <>
       <Seo
         title="How Minchi Works | Business Management Ecosystem"
-        description="See how the Minchi ecosystem — Business, Apps, Pro, AI and IoT — works together step by step to organise information, operations and professional advice for your businesses."
+        description="See how the Minchi ecosystem — Business, Apps, Pro, AI and APIs — works together step by step to organise information, operations and professional advice for your businesses."
         path="/how-it-works"
         structuredData={[
           ...baseSchemas(),
           webPageSchema(
             'How Minchi Works | Business Management Ecosystem',
             '/how-it-works',
-            'See how the Minchi ecosystem — Business, Apps, Pro, AI and IoT — works together, step by step.'
+            'See how the Minchi ecosystem — Business, Apps, Pro, AI and APIs — works together, step by step.'
           ),
           breadcrumbSchema([
             { name: 'Home', path: '/' },
@@ -251,7 +251,7 @@ export default function How() {
       <PageHero
         eyebrow="How it works"
         title={<>One ecosystem. One journey. Twelve businesses.</>}
-        subtitle="Follow the story of three joint-venture owners across the world and see how the whole Minchi ecosystem — people, apps, professionals, AI and sensors — works for them, step by step."
+        subtitle="Follow the story of three joint-venture owners across the world and see how the whole Minchi ecosystem — people, apps, professionals, AI and connected business systems — works for them, step by step."
         cta={{ label: 'Start Your Own Journey', to: '/contact' }}
       >
         <Reveal delay={4}>
@@ -413,7 +413,7 @@ export default function How() {
                   'Monthly reports for every business, in one format you can read in minutes',
                   'Live numbers for today’s sales, stock and bills — not last month’s guesses',
                   'Professionals who already know your records before the first call',
-                  'Alerts from your premises when something needs attention — not after the fact',
+                  'Information from connected business systems, brought into the same headquarters',
                   'One place to ask any question and get a grounded answer',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3 rounded-2xl border border-navy-100 bg-white px-6 py-5 transition-colors duration-300 hover:border-navy-200">
@@ -577,7 +577,7 @@ function MiniScene({ index }: { index: number }) {
       <text x="190" y="96" fill="#2E3454" style={{ fontSize: '11px', fontWeight: 600, fontFamily: 'Inter' }}>Up 14% — best season yet.</text>
       <path d="M115 60 C 180 66, 220 70, 250 74" stroke={`url(#${G})`} strokeWidth="1.75" strokeDasharray="8 60" className="animate-flow-comet" fill="none" />
     </svg>,
-    // 07 Watch — sensor signal rising to an alert
+    // 07 Connect — external systems joining one headquarters
     <svg key="s6" viewBox="0 0 360 140" className="w-full" fill="none" aria-hidden>
       <defs>
         <linearGradient id={G} x1="0%" y1="0%" x2="100%" y2="0%">
@@ -585,16 +585,21 @@ function MiniScene({ index }: { index: number }) {
           <stop offset="100%" stopColor="#FFCB01" />
         </linearGradient>
       </defs>
-      <rect x="40" y="30" width="120" height="80" rx="12" fill="white" stroke="#15162A" strokeOpacity="0.1" strokeWidth="1.25" />
-      <Thermometer x="58" y="46" width="20" height="20" stroke="#FF5C1A" strokeWidth="1.5" className="animate-pulse-soft" />
-      {[0, 1, 2].map((i) => (
-        <circle key={i} cx="150" cy="56" r={8 + i * 10} stroke={`url(#${G})`} strokeWidth="1.5" fill="none" opacity={0.5 - i * 0.15} className="animate-pulse-soft" style={{ animationDelay: `${i * 0.6}s` }} />
-      ))}
-      <rect x="190" y="40" width="130" height="28" rx="14" fill={`url(#${G})`} opacity="0.12" className="animate-pulse-soft" />
-      <text x="206" y="58" fill="#2E3454" style={{ fontSize: '10.5px', fontWeight: 600, fontFamily: 'Inter' }}>Cold room 2 — 8.4 °C</text>
-      <rect x="190" y="76" width="112" height="28" rx="14" fill="white" stroke="#15162A" strokeOpacity="0.1" strokeWidth="1.25" />
-      <text x="206" y="94" fill="#4A5079" style={{ fontSize: '10.5px', fontWeight: 600, fontFamily: 'Inter' }}>Alert sent to K., chef</text>
-      <path d="M160 70 C 172 70, 178 62, 190 56" stroke={`url(#${G})`} strokeWidth="1.75" strokeDasharray="6 40" className="animate-flow-comet" fill="none" />
+      <rect x="24" y="30" width="92" height="28" rx="14" fill="white" stroke="#15162A" strokeOpacity="0.1" strokeWidth="1.25" />
+      <rect x="24" y="82" width="92" height="28" rx="14" fill="white" stroke="#15162A" strokeOpacity="0.1" strokeWidth="1.25" />
+      <text x="40" y="48" fill="#4A5079" style={{ fontSize: '10px', fontWeight: 600, fontFamily: 'Inter' }}>External app</text>
+      <text x="40" y="100" fill="#4A5079" style={{ fontSize: '10px', fontWeight: 600, fontFamily: 'Inter' }}>Business system</text>
+      <path d="M116 44 C 148 44, 150 70, 170 70" stroke="#15162A" strokeOpacity="0.1" strokeWidth="1.25" />
+      <path d="M116 96 C 148 96, 150 70, 170 70" stroke="#15162A" strokeOpacity="0.1" strokeWidth="1.25" />
+      <path d="M116 44 C 148 44, 150 70, 170 70" stroke={`url(#${G})`} strokeWidth="1.75" strokeDasharray="8 60" className="animate-flow-comet" />
+      <path d="M116 96 C 148 96, 150 70, 170 70" stroke={`url(#${G})`} strokeWidth="1.75" strokeDasharray="8 60" className="animate-flow-comet" style={{ animationDelay: '0.8s' }} />
+      <circle cx="190" cy="70" r="25" fill="#15162A" />
+      <image href="/Minchi_Logo.png" x="178" y="58" width="24" height="24" preserveAspectRatio="xMidYMid meet" />
+      <path d="M215 70 L 244 70" stroke={`url(#${G})`} strokeWidth="1.75" strokeDasharray="8 60" className="animate-flow-comet" style={{ animationDelay: '1.2s' }} />
+      <rect x="244" y="48" width="92" height="44" rx="14" fill={`url(#${G})`} opacity="0.12" />
+      <Link2 x="258" y="59" width="18" height="18" stroke="#FF5C1A" strokeWidth="1.5" />
+      <text x="282" y="68" fill="#2E3454" style={{ fontSize: '9.5px', fontWeight: 700, fontFamily: 'Inter' }}>MinchiHQ</text>
+      <text x="282" y="82" fill="#4A5079" style={{ fontSize: '8px', fontWeight: 500, fontFamily: 'Inter' }}>Records</text>
     </svg>,
   ];
   return <>{scenes[index % scenes.length]}</>;

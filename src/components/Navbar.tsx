@@ -1,13 +1,13 @@
 import { useEffect, useState, type ComponentType } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowRight, ChevronDown, LayoutGrid, Building2, Sparkles, BadgeCheck, RadioTower, Users, Compass, HelpCircle, Info, Briefcase, Mail } from 'lucide-react';
+import { Menu, X, ArrowRight, ChevronDown, LayoutGrid, Building2, Sparkles, BadgeCheck, Link2, Users, Compass, HelpCircle, Info, Briefcase, Mail } from 'lucide-react';
 import Logo from './Logo';
 
 const solutions = [
   { label: 'Minchi Apps', to: '/apps', icon: LayoutGrid, desc: 'You manage your business' },
   { label: 'Minchi Business', to: '/business', icon: Building2, desc: 'We manage your information' },
   { label: 'Minchi AI', to: '/ai', icon: Sparkles, desc: 'Ask your business. Get answers.' },
-  { label: 'Minchi IoT', to: '/iot', icon: RadioTower, desc: 'Sensors, savings & smart service' },
+  { label: 'Minchi APIs', to: '/apis', icon: Link2, desc: 'Connect your business systems' },
   { label: 'Minchi Pro', to: '/pro', icon: BadgeCheck, desc: 'Professionals, connected' },
 ];
 
@@ -180,7 +180,7 @@ export default function Navbar() {
     };
   }, [open]);
 
-  const isSolutionsActive = ['/apps', '/business', '/ai', '/iot', '/pro'].some((p) =>
+  const isSolutionsActive = ['/apps', '/business', '/ai', '/apis', '/pro'].some((p) =>
     location.pathname.startsWith(p)
   );
 

@@ -12,7 +12,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
       { label: 'Minchi Business', to: '/business' },
       { label: 'Minchi Apps', to: '/apps' },
       { label: 'Minchi AI', to: '/ai' },
-      { label: 'Minchi IoT', to: '/iot' },
+      { label: 'Minchi APIs', to: '/apis' },
       { label: 'Minchi Pro', to: '/pro' },
     ],
   },

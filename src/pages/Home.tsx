@@ -1,12 +1,84 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, LayoutDashboard, ListOrdered, GitCompareArrows, Wallet, BarChart3, FolderOpen, Sparkles, MessagesSquare, Building2, Handshake, Clock, UserCheck, Share2, Puzzle } from 'lucide-react';
+import { ArrowRight, Check, Hotel, Building2, UtensilsCrossed, Palmtree, Network, LineChart, ShieldCheck, Users, Sparkles } from 'lucide-react';
 import Reveal from '../components/Reveal';
 import Seo from '../components/Seo';
 import SolutionCrossLinks from '../components/SolutionCrossLinks';
-import DashboardHero, { AgentAttentionPanel } from '../components/productui/DashboardHero';
-import { RecordsScene, MatchScene, AccountsScene, ReportsScene, DocsScene, FloatingPreviews, ChatbotScene } from '../components/productui/moduleScenes';
-import { PhoneDashboard, PhoneMatch, PhoneChat, TabletWorkspace } from '../components/productui/MobileTabletScenes';
+import DocumentCollection from '../components/DocumentCollection';
+import CheckAccounts from '../components/CheckAccounts';
+import ExploreInsights from '../components/ExploreInsights';
+import AskMinchi from '../components/AskMinchi';
+import { PartnershipScene } from '../components/SceneIllustrations';
 import { baseSchemas, webPageSchema, breadcrumbSchema } from '../lib/seo';
+
+const pillars = [
+  {
+    to: '/business',
+    badge: 'Minchi Business',
+    title: 'Management & people.',
+    body: 'A dedicated team manages your business information — collecting, organising and reporting — so ownership always has a clear picture without the admin burden.',
+    dark: false,
+  },
+  {
+    to: '/apps',
+    badge: 'Minchi Apps',
+    title: 'Technology for daily operations.',
+    body: 'Complete business apps, including POS, for your own staff — sales, stock, bills, assets and staff, all connected in one system.',
+    dark: true,
+  },
+  {
+    to: '/ai',
+    badge: 'Minchi AI',
+    title: 'Intelligence on your data.',
+    body: 'Organised business information becomes intelligent analysis, insights and decision support — ask your business questions, get grounded answers.',
+    dark: false,
+  },
+  {
+    to: '/pro',
+    badge: 'Minchi Pro',
+    title: 'Independent professional expertise.',
+    body: 'Access to independent accountants, auditors, tax, legal, HR and advisory specialists who work from your organised records.',
+    dark: false,
+  },
+  {
+    to: '/apis',
+    badge: 'Minchi APIs',
+    title: 'Your business systems, connected.',
+    body: 'Enterprise connectivity that brings information and documents from external systems, applications and platforms into your MinchiHQ headquarters.',
+    dark: true,
+  },
+];
+
+const segments = [
+  { icon: Hotel, label: 'Hotels & Resorts' },
+  { icon: Building2, label: 'Villas & Private Properties' },
+  { icon: UtensilsCrossed, label: 'Restaurants & Cafés' },
+  { icon: Palmtree, label: 'Tourism & Lifestyle' },
+  { icon: Network, label: 'Business Groups & Multi-location' },
+  { icon: LineChart, label: 'Investors & New Ventures' },
+];
+
+const reasons = [
+  {
+    icon: Users,
+    title: 'People first, technology second',
+    body: 'A dedicated team works alongside the technology — judging, verifying and caring for your information in ways software alone cannot.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Organised, trusted records',
+    body: 'Every sale, bill and document flows into structured records you and your professionals can rely on — ready for year-end, audits and decisions.',
+  },
+  {
+    icon: Sparkles,
+    title: 'One connected ecosystem',
+    body: 'Management, apps, intelligence, professionals and APIs work from the same truth — no more disconnected tools and scattered spreadsheets.'
+  },
+  {
+    icon: Network,
+    title: 'Connected business systems',
+    body: 'Minchi APIs connect supported external systems and applications with the same organised headquarters your business already relies on.'
+  },
+];
 
 const clientLogos = [
 'A2',
@@ -47,188 +119,131 @@ const clientLogos = [
 'Zupiri',
 ];
 
-const benefits = [
-  { icon: LayoutDashboard, title: 'Everything in One Place', body: 'Bring transactions, accounts, records and documents together in a single organised workspace.' },
-  { icon: Puzzle, title: 'Work Your Way', body: 'Continue using your existing systems and work with the professionals you already trust.' },
-  { icon: BarChart3, title: 'Better Financial Visibility', body: 'Understand financial information across all of your accounts, clearly and in context.' },
-  { icon: Clock, title: 'Less Manual Work', body: 'Simplify repetitive information-management and reconciliation tasks, at your pace.' },
-  { icon: Sparkles, title: 'Intelligent Insights', body: 'Discover important information and patterns through reports and Minchi AI.' },
-  { icon: Handshake, title: 'Professional Collaboration', body: 'Organise your information and share relevant records with the professionals you work with.' },
-];
-
-const modules = [
-  {
-    num: '01',
-    name: 'Home / Dashboard',
-    icon: LayoutDashboard,
-    headline: 'See what matters. Understand what needs attention.',
-    purpose: 'A central insights dashboard giving you an overview of your business information and financial activity — income, expenses, account balances, recent transactions, reconciliation progress and AI-generated insights.',
-    benefit: 'Understand your business position at a glance.',
-    capabilities: ['Business overview', 'Income & expenses', 'Account balances', 'Reconciliation progress', 'AI insights'],
-    Scene: null as unknown as typeof RecordsScene, // hero dashboard reused
-    isHero: true,
-  },
-  {
-    num: '02',
-    name: 'Records',
-    icon: ListOrdered,
-    headline: 'Every transaction. Properly organized.',
-    purpose: 'A central place to manage business transactions and related records — income and expenses, categories, payment methods, account references, status and supporting documents, with search and filtering.',
-    benefit: 'Keep transactions organized, accessible and easier to review.',
-    capabilities: ['Structured transaction list', 'Categories & accounts', 'Search & filtering', 'Document attachments'],
-    Scene: RecordsScene,
-    isHero: false,
-  },
-  {
-    num: '03',
-    name: 'Match',
-    icon: GitCompareArrows,
-    headline: 'Reconciliation made easier.',
-    purpose: 'Compare imported bank statement transactions against your business records side by side. See matched transactions, spot discrepancies and keep reconciliation progress moving — every match is confirmed by you.',
-    benefit: 'Identify matches and differences more easily and maintain better financial records.',
-    capabilities: ['Bank statement imports', 'Side-by-side matching', 'Discrepancy flags', 'Reconciliation progress'],
-    Scene: MatchScene,
-    isHero: false,
-  },
-  {
-    num: '04',
-    name: 'Accounts',
-    icon: Wallet,
-    headline: 'Your financial accounts, connected in one place.',
-    purpose: 'Organise and manage your bank accounts, cash accounts, digital wallets, petty cash and other supported financial accounts — with balances, activity and account-specific summaries.',
-    benefit: 'Know where your money is recorded and understand activity across accounts.',
-    capabilities: ['Bank, cash & wallet accounts', 'Petty cash', 'Balances & activity', 'Account summaries'],
-    Scene: AccountsScene,
-    isHero: false,
-  },
-  {
-    num: '05',
-    name: 'Reports',
-    icon: BarChart3,
-    headline: 'Turn information into better decisions.',
-    purpose: 'Meaningful reports and summaries — income and expense reports, transaction and account summaries, trends, period comparisons and category breakdowns.',
-    benefit: 'Understand your financial information and make more informed decisions.',
-    capabilities: ['Income & expense reports', 'Period comparisons', 'Category breakdowns', 'Shareable summaries'],
-    Scene: ReportsScene,
-    isHero: false,
-  },
-  {
-    num: '06',
-    name: 'Docs',
-    icon: FolderOpen,
-    headline: 'Your important documents, always accessible.',
-    purpose: 'Organise business documents in folders and categories, preview them, link them to related transactions and share them with the professionals you trust.',
-    benefit: 'Keep important documents organized, accessible and ready to share.',
-    capabilities: ['Document library', 'Folders & search', 'Linked to transactions', 'Sharing controls'],
-    Scene: DocsScene,
-    isHero: false,
-  },
-];
-
-const adaptMessages = [
-  { icon: Puzzle, title: 'Already have a system? Good.', body: 'Keep using it. Bring your existing business information into Minchi.' },
-  { icon: Handshake, title: 'Already have a professional? Good.', body: 'Continue working with them. Organize your information and share it easily.' },
-  { icon: Clock, title: "Can't update everything in real time? That's okay.", body: 'Update information at your own pace. Staying up to date simply makes things easier.' },
-  { icon: UserCheck, title: 'Prefer to manage things yourself?', body: 'Organize and maintain your information independently.' },
-  { icon: Share2, title: 'Need professional support?', body: 'Share relevant information with the professionals you trust, with your authorization.' },
-];
-
-const steps = [
-  { num: '01', title: 'Organize', body: 'Bring your existing transactions, records and documents together.' },
-  { num: '02', title: 'Maintain', body: 'Manage and update your information at your own pace.' },
-  { num: '03', title: 'Understand', body: 'Use insights, reports and intelligent assistance to understand your information.' },
-  { num: '04', title: 'Share', body: 'Share relevant information with the professionals you work with.' },
-];
-
-const chatSuggestions = [
-  '"Show my recent transactions."',
-  '"What are my unmatched transactions?"',
-  '"Summarize my account activity."',
-  '"Explain this report."',
-  '"Find my uploaded documents."',
-];
-
 export default function Home() {
   return (
     <>
       <Seo
-        title="Minchi | Your business information. Finally, in one place."
-        description="Minchi Business is an intelligent information and financial data management platform — organize transactions, manage accounts, reconcile bank information, understand your financial position and collaborate with the professionals you trust."
+        title="MinchiHQ | Your Business Headquarters"
+        description="Bring all your business information together in MinchiHQ — your digital business headquarters for documents, accounts, insights and meaningful answers."
         path="/"
         structuredData={[
           ...baseSchemas(),
           webPageSchema(
-            'Minchi | Your business information. Finally, in one place.',
+            'MinchiHQ | Your Business Headquarters',
             '/',
-            'Organize your transactions, manage your accounts, reconcile bank information, understand your financial position and share information with the professionals you trust.'
+            'Bring all your business information together in MinchiHQ — your digital business headquarters for documents, accounts, insights and meaningful answers.'
           ),
           breadcrumbSchema([{ name: 'Home', path: '/' }]),
         ]}
       />
 
       {/* ===== Hero ===== */}
-      <section className="relative pt-32 lg:pt-40 pb-20 lg:pb-28 overflow-hidden">
-        <div className="absolute inset-0 grid-bg opacity-40" aria-hidden />
-        <div className="absolute -top-32 right-0 h-[500px] w-[500px] rounded-full bg-brand-yellow opacity-[0.07] blur-3xl" aria-hidden />
+      <section className="relative overflow-hidden pb-20 pt-32 lg:pb-28 lg:pt-44">
+        <div className="absolute inset-0 grid-bg opacity-50" aria-hidden />
+        <div className="absolute -right-40 -top-40 h-[600px] w-[600px] rounded-full opacity-[0.05] blur-3xl gradient-brand animate-gradient-shift" aria-hidden />
+        <div className="absolute -left-32 top-1/2 h-72 w-72 rounded-full bg-navy-50 opacity-60 blur-3xl" aria-hidden />
 
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="grid items-center gap-14 lg:grid-cols-[5fr_7fr]">
+          <div className="grid items-center gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-8">
             <div className="max-w-2xl">
               <Reveal>
                 <span className="inline-flex items-center gap-2 rounded-full border border-navy-100 bg-white/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-navy-500 backdrop-blur">
                   <span className="h-1.5 w-1.5 rounded-full gradient-brand animate-pulse-soft" />
-                  Minchi Business
+                  MinchiHQ — Your Business Headquarters
                 </span>
               </Reveal>
               <Reveal delay={1}>
-                <h1 className="mt-7 font-display text-5xl sm:text-6xl lg:text-[4.2rem] font-bold leading-[0.98] tracking-tightest text-navy-800">
-                  Your business information. <span className="gradient-brand-text">Finally, in one place.</span>
+                <h1 className="mt-7 max-w-xl font-display text-5xl font-bold leading-[0.98] tracking-tightest text-navy-800 sm:text-6xl lg:text-7xl">
+                  Your Business.<br />
+                  <span className="gradient-brand-text">Digital Headquarters.</span>
                 </h1>
               </Reveal>
               <Reveal delay={2}>
-                <p className="mt-6 text-lg lg:text-xl font-light text-navy-500 leading-relaxed max-w-xl">
-                  Organize your transactions, manage your accounts, reconcile bank information, understand your financial position and share information with the professionals you trust.
+                <p className="mt-6 max-w-xl text-lg leading-relaxed text-navy-500 sm:text-xl">
+                  Bring all your business information together. Stay connected to your business, understand its performance and get meaningful outcomes with MinchiHQ.
                 </p>
               </Reveal>
               <Reveal delay={3}>
-                <div className="mt-8 rounded-2xl border border-navy-100 bg-white/70 backdrop-blur p-5">
-                  <p className="font-display text-lg font-bold text-navy-800">Minchi adapts to you.</p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-navy-500">
-                    Your systems. Your professionals. Your pace. Keep using your existing systems, work with your preferred professionals and manage your information at your own pace.
-                  </p>
+                <div className="mt-8 grid max-w-xl gap-3 sm:grid-cols-2">
+                  {[
+                    { number: '01', title: 'Upload Documents', body: 'Share invoices, receipts, statements and other business documents.' },
+                    { number: '02', title: 'Check Accounts', body: 'Stay informed about your accounts and financial position.' },
+                    { number: '03', title: 'Explore Insights', body: 'Understand performance, trends and opportunities.' },
+                    { number: '04', title: 'Ask Minchi', body: 'Get meaningful answers about your business.' },
+                  ].map((action) => (
+                    <div key={action.number} className="rounded-2xl border border-navy-100 bg-white/75 px-4 py-4 backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-orange/30 hover:shadow-[0_14px_32px_-20px_rgba(21,22,42,0.3)]">
+                      <div className="flex items-center gap-2">
+                        <span className="font-display text-xs font-bold text-brand-orange">{action.number}</span>
+                        <h2 className="text-sm font-semibold text-navy-800">{action.title}</h2>
+                      </div>
+                      <p className="mt-2 text-xs leading-relaxed text-navy-500">{action.body}</p>
+                    </div>
+                  ))}
                 </div>
               </Reveal>
-              <Reveal delay={4}>
-                <div className="mt-8 flex flex-col sm:flex-row gap-4">
+              <Reveal delay={3}>
+                <div className="mt-8 flex flex-col gap-4 sm:flex-row">
                   <Link
                     to="/contact"
-                    className="group inline-flex items-center justify-center gap-2 rounded-full gradient-brand px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:gap-3 hover:shadow-[0_16px_40px_-12px_rgba(255,92,26,0.5)]"
+                    className="group inline-flex items-center justify-center gap-2 rounded-full bg-navy-800 px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-navy-700 hover:gap-3"
                   >
                     Get Started
                     <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                   </Link>
                   <Link
-                    to="/business"
-                    className="group inline-flex items-center justify-center gap-2 rounded-full border border-navy-100 bg-white/70 px-7 py-4 text-sm font-semibold text-navy-800 backdrop-blur transition-all duration-300 hover:bg-white hover:border-navy-200 hover:gap-3"
+                    to="/how-it-works"
+                    className="group inline-flex items-center justify-center gap-2 rounded-full border border-navy-100 bg-white/70 px-7 py-4 text-sm font-semibold text-navy-800 backdrop-blur transition-all duration-300 hover:border-navy-200 hover:bg-white hover:gap-3"
                   >
-                    Explore Minchi Business
+                    Explore MinchiHQ
                     <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                   </Link>
                 </div>
+                <p className="mt-5 text-xs font-semibold uppercase tracking-[0.22em] text-navy-400">Upload. Check. Explore. Ask.</p>
               </Reveal>
             </div>
 
-            <Reveal delay={2} className="relative">
-              <FloatingPreviews />
-              <div className="relative mx-auto max-w-2xl lg:max-w-none">
-                <DashboardHero />
+            <Reveal delay={2}>
+              <div className="relative mx-auto mt-4 min-h-[430px] w-full max-w-[680px] sm:min-h-[520px] lg:mt-0 lg:min-h-[600px]">
+                <div className="absolute left-1/2 top-1/2 h-[78%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-yellow/10 blur-3xl" aria-hidden />
+                <div className="absolute right-[8%] top-[7%] rounded-full border border-navy-100 bg-white/80 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-navy-500 shadow-[0_12px_28px_-18px_rgba(21,22,42,0.35)] backdrop-blur sm:right-[10%] animate-float-slow">
+                  Your business, at a glance
+                </div>
+                <img
+                  src="/Minchi_Business_Dashboard_Overview.png"
+                  alt="MinchiHQ business dashboard on a tablet"
+                  width="1280"
+                  height="922"
+                  className="absolute left-0 top-[13%] w-[96%] max-w-none drop-shadow-[0_28px_28px_rgba(21,22,42,0.18)]"
+                />
+                <img
+                  src="/Kasun’s_Business_Performance_Dashboard.png"
+                  alt="MinchiHQ business performance dashboard on a mobile phone"
+                  width="768"
+                  height="1536"
+                  className="absolute bottom-0 right-[2%] z-10 w-[34%] max-w-none drop-shadow-[0_28px_28px_rgba(21,22,42,0.28)] transition-transform duration-700 hover:rotate-1 animate-float-medium"
+                />
+                <div className="absolute bottom-[3%] left-[7%] z-20 inline-flex items-center gap-2 rounded-full bg-navy-800 px-4 py-2.5 text-xs font-semibold text-white shadow-[0_16px_30px_-16px_rgba(21,22,42,0.55)] animate-float-slow" style={{ animationDelay: '1.5s' }}>
+                  <img src="/Minchi_Logo.png" alt="" className="h-5 w-5 object-contain" aria-hidden="true" />
+                  MinchiHQ
+                </div>
               </div>
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* ===== Trusted by growing businesses (preserved) ===== */}
+      <DocumentCollection />
+
+      {/* ===== Check Accounts ===== */}
+      <CheckAccounts />
+
+      {/* ===== Explore Insights ===== */}
+      <ExploreInsights />
+
+      {/* ===== Ask Minchi ===== */}
+      <AskMinchi />
+
+      {/* ===== Trusted by growing businesses ===== */}
       <section className="relative pb-20 lg:pb-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="relative border-y border-navy-100 bg-white/60 py-8 overflow-hidden">
@@ -251,7 +266,182 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ===== Why businesses choose Minchi (preserved + refreshed) ===== */}
+      {/* ===== The Minchi difference ===== */}
+      <section className="relative py-24 lg:py-32 bg-navy-50/40">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="max-w-2xl">
+            <Reveal>
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">The Minchi difference</span>
+            </Reveal>
+            <Reveal delay={1}>
+              <h2 className="mt-5 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-navy-800">
+                Management, not just software.
+              </h2>
+            </Reveal>
+            <Reveal delay={2}>
+              <p className="mt-6 text-lg text-navy-500 leading-relaxed">
+                Most tools hand you another dashboard. Minchi hands you a team, a system and a standard — organised information, managed by people, powered by technology, and trusted by professionals.
+              </p>
+            </Reveal>
+          </div>
+          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {reasons.map((r, i) => (
+              <Reveal key={r.title} delay={(i + 1) as 1 | 2 | 3 | 4}>
+                <div className="h-full rounded-3xl bg-white border border-navy-100 p-8 transition-all duration-500 hover:shadow-[0_20px_50px_-20px_rgba(21,22,42,0.15)] hover:-translate-y-1">
+                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl gradient-brand">
+                    <r.icon className="h-5 w-5 text-white" />
+                  </div>
+                  <h3 className="mt-6 font-display text-xl font-semibold text-navy-800">{r.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-navy-500">{r.body}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== Four pillars ===== */}
+      <section className="relative py-24 lg:py-32">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="max-w-2xl">
+            <Reveal>
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">The five pillars</span>
+            </Reveal>
+            <Reveal delay={1}>
+              <h2 className="mt-5 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-navy-800">
+                One ecosystem. Five connected parts.
+              </h2>
+            </Reveal>
+          </div>
+          <div className="mt-14 grid gap-6 lg:grid-cols-2">
+            {pillars.map((p, i) => (
+              <Reveal key={p.to} delay={((i % 2) + 1) as 1 | 2} className={i === 0 ? 'lg:col-span-2' : ''}>
+                <Link
+                  to={p.to}
+                  className={`group relative block h-full overflow-hidden rounded-3xl p-8 lg:p-10 transition-all duration-500 hover:-translate-y-1 ${
+                    p.dark
+                      ? 'bg-navy-800 hover:shadow-[0_24px_60px_-20px_rgba(21,22,42,0.4)]'
+                      : 'bg-white border border-navy-100 hover:border-navy-200 hover:shadow-[0_24px_60px_-20px_rgba(21,22,42,0.18)]'
+                  }`}
+                >
+                  {p.dark && <div className="absolute inset-0 grid-bg-navy opacity-40" aria-hidden />}
+                  <div className="relative">
+                    <span className={`text-xs font-semibold uppercase tracking-[0.18em] ${p.dark ? 'text-navy-300' : 'text-navy-400'}`}>
+                      {p.badge}
+                    </span>
+                    <h3 className={`mt-4 font-display text-2xl lg:text-3xl font-bold tracking-tightest ${p.dark ? 'text-white' : 'text-navy-800'}`}>
+                      {p.title}
+                    </h3>
+                    <p className={`mt-4 max-w-lg text-sm leading-relaxed ${p.dark ? 'text-navy-200' : 'text-navy-500'}`}>
+                      {p.body}
+                    </p>
+                    <span className={`mt-6 inline-flex items-center gap-2 text-sm font-semibold transition-all duration-300 group-hover:gap-3 ${p.dark ? 'text-white' : 'text-navy-800'}`}>
+                      Learn more
+                      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    </span>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== How it works together ===== */}
+      <section className="relative py-24 lg:py-32 bg-navy-800 overflow-hidden">
+        <div className="absolute inset-0 grid-bg-navy opacity-40" aria-hidden />
+        <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="max-w-2xl">
+            <Reveal>
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-300">How it works together</span>
+            </Reveal>
+            <Reveal delay={1}>
+              <h2 className="mt-5 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-white">
+                Everything flows through one ecosystem.
+              </h2>
+            </Reveal>
+          </div>
+
+          <div className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-5">
+            {[
+              { step: '01', title: 'Your team operates', body: 'Staff run daily operations on Minchi Apps — every sale, bill and shift recorded at the source.' },
+              { step: '02', title: 'Minchi manages', body: 'The Minchi Business team organises the information behind the scenes — verified, structured and reported.' },
+              { step: '03', title: 'Professionals advise', body: 'Independent specialists work from the same organised records through Minchi Pro.' },
+              { step: '04', title: 'AI answers', body: 'Minchi AI turns the organised data into plain-language insight for every decision.' },
+              { step: '05', title: 'Systems connect', body: 'Minchi APIs bring supported information and documents from external business systems into the same headquarters.' }
+            ].map((s, i) => (
+              <Reveal key={s.step} delay={((i % 5) + 1) as 1 | 2 | 3 | 4 | 5}>
+                <div className="h-full bg-navy-800 px-6 py-8">
+                  <span className="font-display text-sm font-bold gradient-brand-text">{s.step}</span>
+                  <h3 className="mt-3 font-display text-lg font-semibold text-white">{s.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-navy-200">{s.body}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal delay={2}>
+            <div className="mt-12 text-center">
+              <Link
+                to="/how-it-works"
+                className="group inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:gap-3 hover:bg-white/5"
+              >
+                See the full journey
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ===== Who Minchi serves ===== */}
+      <section className="relative py-24 lg:py-32">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="grid items-center gap-12 lg:grid-cols-2">
+            <div>
+              <Reveal>
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">Who Minchi serves</span>
+              </Reveal>
+              <Reveal delay={1}>
+                <h2 className="mt-5 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-navy-800">
+                  For businesses that carry a reputation.
+                </h2>
+              </Reveal>
+              <Reveal delay={2}>
+                <p className="mt-6 text-lg text-navy-500 leading-relaxed max-w-lg">
+                  From boutique cafés to hotel groups and investor-backed ventures — Minchi supports the people behind businesses where quality, trust and clarity matter every day.
+                </p>
+              </Reveal>
+              <Reveal delay={3}>
+                <Link
+                  to="/serve"
+                  className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-navy-800 transition-all duration-300 hover:gap-3"
+                >
+                  See who we serve
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
+              </Reveal>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {segments.map((s, i) => (
+                <Reveal key={s.label} delay={((i % 2) + 1) as 1 | 2}>
+                  <Link
+                    to="/serve"
+                    className="group flex items-center gap-3 rounded-2xl border border-navy-100 bg-white px-5 py-4 transition-all duration-300 hover:border-navy-200 hover:shadow-[0_16px_40px_-16px_rgba(21,22,42,0.15)]"
+                  >
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy-50 transition-colors duration-300 group-hover:bg-navy-800">
+                      <s.icon className="h-4 w-4 text-navy-800 transition-colors duration-300 group-hover:text-white" />
+                    </span>
+                    <span className="text-sm font-medium text-navy-700">{s.label}</span>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== Why businesses choose Minchi ===== */}
       <section className="relative py-24 lg:py-32 bg-navy-50/40">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-2xl">
@@ -267,7 +457,7 @@ export default function Home() {
           <div className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-navy-100 bg-navy-100 sm:grid-cols-3">
             {[
               { value: '50+', label: 'cafes, restaurants, shops and villas run on Minchi every day' },
-              { value: '5', label: 'connected sections — Business, Apps, AI, Pro and IoT' },
+              { value: '5', label: 'connected sections — Business, Apps, AI, Pro and APIs' },
               { value: '1', label: 'platform where all your business information lives' },
             ].map((s) => (
               <div key={s.value} className="bg-white px-8 py-10 text-center sm:text-left">
@@ -276,15 +466,18 @@ export default function Home() {
               </div>
             ))}
           </div>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {benefits.map((b, i) => (
-              <Reveal key={b.title} delay={((i % 3) + 1) as 1 | 2 | 3}>
-                <div className="group h-full rounded-3xl bg-white border border-navy-100 p-8 transition-all duration-500 hover:shadow-[0_20px_50px_-20px_rgba(21,22,42,0.15)] hover:-translate-y-1">
-                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-navy-50 transition-colors duration-300 group-hover:bg-navy-800">
-                    <b.icon className="h-5 w-5 text-navy-800 transition-colors duration-300 group-hover:text-white" />
-                  </div>
-                  <h3 className="mt-6 font-display text-xl font-semibold text-navy-800">{b.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-navy-500">{b.body}</p>
+          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+            {[
+              'Owner-level visibility without the admin workload',
+              'Organised records your accountants and auditors can rely on',
+              'A partner invested in how your business runs, not just its software',
+            ].map((item, i) => (
+              <Reveal key={item} delay={(i + 1) as 1 | 2 | 3}>
+                <div className="flex items-start gap-3 rounded-2xl bg-white border border-navy-100 px-6 py-5">
+                  <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-navy-50">
+                    <Check className="h-3 w-3 text-navy-800" />
+                  </span>
+                  <span className="text-sm text-navy-700">{item}</span>
                 </div>
               </Reveal>
             ))}
@@ -292,275 +485,110 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ===== Explore Minchi Business — Product Modules ===== */}
-      <section className="relative py-24 lg:py-32">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      {/* ===== Transformed in 90 days ===== */}
+      <section className="relative py-24 lg:py-32 bg-navy-50/40 overflow-hidden">
+        <div className="absolute -top-24 right-0 h-72 w-72 rounded-full bg-brand-orange opacity-[0.05] blur-3xl" aria-hidden />
+        <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-2xl">
             <Reveal>
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">Explore Minchi Business</span>
+              <span className="inline-flex items-center gap-2 rounded-full border border-navy-100 bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-navy-500">
+                <span className="h-1.5 w-1.5 rounded-full gradient-brand animate-pulse-soft" />
+                28 days to transformed
+              </span>
             </Reveal>
             <Reveal delay={1}>
-              <h2 className="mt-5 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-navy-800">
-                Everything connected. <span className="gradient-brand-text">Everything clearer.</span>
+              <h2 className="mt-6 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-navy-800">
+                We transform your business in <span className="gradient-brand-text">28 days</span> — step by step, seamlessly.
               </h2>
             </Reveal>
             <Reveal delay={2}>
               <p className="mt-6 text-lg text-navy-500 leading-relaxed">
-                One intelligent workspace to manage your business information, transactions, accounts and financial activities.
+                No disruption. No downtime. No retraining marathons. Our team works alongside yours, quietly taking over the information burden while your business keeps running exactly as it does today — doors open, guests served, sales recorded. By day 28, your business runs on organised information without you ever having pressed pause.
               </p>
             </Reveal>
           </div>
 
-          <div className="mt-16 space-y-20 lg:space-y-28">
-            {modules.map((m) => {
-              const Scene = m.Scene;
-              return (
-                <div key={m.num} className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-                  <div className={m.num === '01' ? 'lg:order-1' : m.num === '02' || m.num === '04' || m.num === '06' ? 'lg:order-2' : 'lg:order-1'}>
-                    <Reveal>
-                      <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-navy-400">
-                        <span className="font-display text-sm font-bold gradient-brand-text">{m.num}</span>
-                        · {m.name}
-                      </span>
-                    </Reveal>
-                    <Reveal delay={1}>
-                      <h3 className="mt-4 font-display text-3xl lg:text-4xl font-bold leading-[1.05] tracking-tightest text-navy-800">
-                        {m.headline}
-                      </h3>
-                    </Reveal>
-                    <Reveal delay={2}>
-                      <p className="mt-5 text-base leading-relaxed text-navy-500">{m.purpose}</p>
-                    </Reveal>
-                    <Reveal delay={3}>
-                      <ul className="mt-6 grid gap-2 sm:grid-cols-2">
-                        {m.capabilities.map((c) => (
-                          <li key={c} className="flex items-start gap-2 text-sm text-navy-700">
-                            <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-navy-50">
-                              <Check className="h-2.5 w-2.5 text-navy-800" />
-                            </span>
-                            {c}
-                          </li>
-                        ))}
-                      </ul>
-                    </Reveal>
-                    <Reveal delay={4}>
-                      <p className="mt-6 inline-flex rounded-full bg-navy-50 px-4 py-2 text-sm font-medium text-navy-700">
-                        {m.benefit}
-                      </p>
-                    </Reveal>
+          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { phase: 'Days 1–7', title: 'Listen & Map', desc: 'We learn how your business really runs.', icon: Users },
+              { phase: 'Days 8–17', title: 'Set Up & Absorb', desc: 'Systems in place while your team keeps working.', icon: ShieldCheck },
+              { phase: 'Days 18–24', title: 'Run & Refine', desc: 'Operations flow through Minchi, reports begin.', icon: LineChart },
+              { phase: 'Days 25–28', title: 'Own The Clarity', desc: 'Everything organised, in one place, yours.', icon: Sparkles },
+            ].map((p, i) => (
+              <Reveal key={p.phase} delay={((i % 4) + 1) as 1 | 2 | 3 | 4}>
+                <div className="group relative flex h-full flex-col rounded-3xl bg-white border border-navy-100 p-7 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_24px_60px_-20px_rgba(21,22,42,0.18)]">
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-navy-50 transition-colors duration-300 group-hover:bg-navy-800">
+                      <p.icon className="h-5 w-5 text-navy-800 transition-colors duration-300 group-hover:text-white" />
+                    </span>
+                    <span className="font-display text-xs font-bold uppercase tracking-[0.14em] gradient-brand-text">{p.phase}</span>
                   </div>
-                  <Reveal delay={2} className={m.num === '01' ? 'lg:order-2' : m.num === '02' || m.num === '04' || m.num === '06' ? 'lg:order-1' : 'lg:order-2'}>
-                    <div className="relative">
-                      {m.isHero ? (
-                        <DashboardHero />
-                      ) : (
-                        <Scene />
-                      )}
-                    </div>
-                  </Reveal>
+                  <h3 className="mt-5 font-display text-xl font-semibold text-navy-800">{p.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-navy-500">{p.desc}</p>
                 </div>
-              );
-            })}
+              </Reveal>
+            ))}
           </div>
 
-          <Reveal>
-            <p className="mt-14 text-center text-xs text-navy-300">
-              Product interfaces shown are illustrative mockups with sample data — not real customer information.
-            </p>
+          <Reveal delay={2}>
+            <div className="mt-12 flex flex-col items-center justify-between gap-6 rounded-3xl bg-navy-800 px-8 py-8 sm:flex-row">
+              <p className="max-w-xl text-center font-display text-xl font-semibold text-white sm:text-left">
+                Day 1 to day 28: your business never stops. <span className="gradient-brand-text">The chaos does.</span>
+              </p>
+              <Link
+                to="/contact"
+                className="group inline-flex shrink-0 items-center gap-2 rounded-full gradient-brand px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:gap-3 hover:shadow-[0_16px_40px_-12px_rgba(255,92,26,0.5)]"
+              >
+                Start your 28 days
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+              </Link>
+            </div>
           </Reveal>
         </div>
       </section>
 
-      {/* ===== Mobile & Tablet ===== */}
-      <section className="relative py-24 lg:py-32 overflow-hidden">
-        <div className="absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-brand-yellow opacity-[0.06] blur-3xl" aria-hidden />
-        <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="mx-auto max-w-2xl text-center">
+      {/* ===== Premium partnership proposition ===== */}
+      <section className="relative py-24 lg:py-32">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="grid items-center gap-12 lg:grid-cols-2">
             <Reveal>
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">Minchi Business on the go</span>
-            </Reveal>
-            <Reveal delay={1}>
-              <h2 className="mt-5 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-navy-800">
-                Your business, in your pocket.
-              </h2>
-            </Reveal>
-            <Reveal delay={2}>
-              <p className="mt-6 text-lg text-navy-500 leading-relaxed">
-                Check balances, review transactions, confirm matches and ask Minchi AI — from your phone or tablet, wherever your day takes you.
-              </p>
-            </Reveal>
-          </div>
-
-          <div className="mt-16 grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-            <Reveal>
-              <div className="relative flex items-end justify-center gap-0 sm:gap-6">
-                <PhoneDashboard />
-                <PhoneMatch />
-                <PhoneChat />
+              <div className="relative rounded-3xl bg-white border border-navy-100 p-8 lg:p-10">
+                <div className="absolute inset-0 grid-bg opacity-40 rounded-3xl" aria-hidden />
+                <PartnershipScene />
               </div>
-              <p className="mt-6 text-center text-xs text-navy-300">Mobile screens shown are illustrative concepts with sample data.</p>
             </Reveal>
             <div>
               <Reveal>
-                <TabletWorkspace />
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">Partnership, not procurement</span>
               </Reveal>
-              <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                {["Check your position between tasks", "Review and confirm matches anywhere", "Ask Minchi AI on the move", "Everything syncs with your workspace"].map((t, i) => (
-                  <Reveal key={t} delay={((i % 2) + 1) as 1 | 2}>
-                    <div className="flex items-start gap-3 rounded-2xl border border-navy-100 bg-white px-5 py-4">
+              <Reveal delay={1}>
+                <h2 className="mt-5 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-navy-800">
+                  A management partner invested in your success.
+                </h2>
+              </Reveal>
+              <Reveal delay={2}>
+                <p className="mt-6 text-lg text-navy-500 leading-relaxed">
+                  Minchi works alongside owners, boards and management teams — taking the weight of business information, operations tooling and professional coordination, so leadership can focus on growth, guests and the next decision.
+                </p>
+              </Reveal>
+              <Reveal delay={3}>
+                <ul className="mt-8 space-y-3">
+                  {[
+                    'A dedicated team that knows your business',
+                    'One system for operations, information and reporting',
+                    'Professional expertise arranged around your needs',
+                    'Clarity for owners, investors and boards',
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-navy-700">
                       <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-navy-50">
                         <Check className="h-3 w-3 text-navy-800" />
                       </span>
-                      <span className="text-sm text-navy-700">{t}</span>
-                    </div>
-                  </Reveal>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== Minchi AI ===== */}
-      <section className="relative py-24 lg:py-32 bg-navy-800 overflow-hidden">
-        <div className="absolute inset-0 grid-bg-navy opacity-40" aria-hidden />
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 h-[400px] w-[700px] rounded-full opacity-10 blur-3xl gradient-brand" aria-hidden />
-        <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="max-w-2xl">
-            <Reveal>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-white">
-                <Sparkles className="h-3.5 w-3.5 text-brand-yellow" />
-                Minchi AI
-              </span>
-            </Reveal>
-            <Reveal delay={1}>
-              <h2 className="mt-6 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-white">
-                Meet your intelligent business assistant.
-              </h2>
-            </Reveal>
-            <Reveal delay={2}>
-              <p className="mt-6 text-lg text-navy-200 leading-relaxed">
-                Minchi AI helps you work with your information, understand important details and reduce repetitive tasks — an intelligence layer across Minchi Business.
-              </p>
-            </Reveal>
-          </div>
-
-          <div className="mt-14 grid gap-8 lg:grid-cols-2">
-            {/* A. AI Agent */}
-            <Reveal>
-              <div className="flex h-full flex-col rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur">
-                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-yellow">Minchi AI Agent</span>
-                <h3 className="mt-4 font-display text-2xl font-bold text-white">Working alongside your dashboard.</h3>
-                <p className="mt-4 text-sm leading-relaxed text-navy-200">
-                  The agent helps you review business information, summarize transactions, explain reports, identify unmatched transactions, highlight missing information and find the records and documents you need.
-                </p>
-                <div className="mt-6 rounded-xl bg-navy-900/60 p-4">
-                  <p className="ml-auto w-fit rounded-2xl rounded-br-md bg-white px-3.5 py-2 text-[11px] font-medium text-navy-800">
-                    What needs my attention?
-                  </p>
-                  <div className="mt-3">
-                    <AgentAttentionPanel />
-                  </div>
-                </div>
-                <p className="mt-5 text-[11px] leading-relaxed text-navy-300">
-                  Conceptual illustration. The agent supports you with information — you stay in control of every decision.
-                </p>
-              </div>
-            </Reveal>
-
-            {/* B. AI Chatbot */}
-            <Reveal delay={2}>
-              <div className="flex h-full flex-col rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur">
-                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-yellow">Minchi AI Chatbot</span>
-                <h3 className="mt-4 font-display text-2xl font-bold text-white">Ask your business questions, naturally.</h3>
-                <div className="mt-6">
-                  <ChatbotScene />
-                </div>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {chatSuggestions.map((s) => (
-                    <span key={s} className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[11px] font-medium text-navy-200">
-                      {s}
-                    </span>
+                      {item}
+                    </li>
                   ))}
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== Minchi Adapts to You ===== */}
-      <section className="relative py-24 lg:py-32">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="max-w-2xl">
-            <Reveal>
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">Minchi adapts to you</span>
-            </Reveal>
-            <Reveal delay={1}>
-              <h2 className="mt-5 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-navy-800">
-                Your business. <span className="gradient-brand-text">Your way.</span>
-              </h2>
-            </Reveal>
-            <Reveal delay={2}>
-              <p className="mt-6 text-lg text-navy-500 leading-relaxed">
-                Every business works differently. You don't need to change everything to use Minchi.
-              </p>
-            </Reveal>
-          </div>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {adaptMessages.map((a, i) => (
-              <Reveal key={a.title} delay={((i % 3) + 1) as 1 | 2 | 3} className={i === 4 ? 'sm:col-span-2 lg:col-span-1' : ''}>
-                <div className="group h-full rounded-3xl bg-white border border-navy-100 p-8 transition-all duration-500 hover:shadow-[0_20px_50px_-20px_rgba(21,22,42,0.15)] hover:-translate-y-1">
-                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl gradient-brand">
-                    <a.icon className="h-5 w-5 text-white" />
-                  </div>
-                  <h3 className="mt-5 font-display text-lg font-semibold text-navy-800">{a.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-navy-500">{a.body}</p>
-                </div>
+                </ul>
               </Reveal>
-            ))}
-            <Reveal delay={3}>
-              <div className="flex h-full flex-col justify-between rounded-3xl bg-navy-800 p-8">
-                <Building2 className="h-6 w-6 text-brand-yellow" />
-                <div className="mt-8">
-                  <p className="font-display text-xl font-bold leading-snug text-white">
-                    Minchi adapts to you. <span className="gradient-brand-text">Your systems. Your professionals. Your pace.</span>
-                  </p>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== How It Works ===== */}
-      <section className="relative py-24 lg:py-32 bg-navy-50/40">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="max-w-2xl">
-            <Reveal>
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">How it works</span>
-            </Reveal>
-            <Reveal delay={1}>
-              <h2 className="mt-5 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-navy-800">
-                A simpler way to manage your information.
-              </h2>
-            </Reveal>
-          </div>
-          <div className="relative mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="pointer-events-none absolute top-14 left-0 hidden h-px w-full lg:block" aria-hidden>
-              <div className="h-px w-full bg-gradient-to-r from-transparent via-navy-200 to-transparent" />
             </div>
-            {steps.map((s, i) => (
-              <Reveal key={s.num} delay={((i % 4) + 1) as 1 | 2 | 3 | 4}>
-                <div className="group relative h-full rounded-3xl bg-white border border-navy-100 p-8 text-center transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_-20px_rgba(21,22,42,0.15)]">
-                  <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-2xl gradient-brand font-display text-lg font-bold text-white">
-                    {s.num}
-                  </div>
-                  <h3 className="mt-5 font-display text-xl font-semibold text-navy-800">{s.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-navy-500">{s.body}</p>
-                </div>
-              </Reveal>
-            ))}
           </div>
         </div>
       </section>
@@ -574,29 +602,31 @@ export default function Home() {
         <div className="relative mx-auto max-w-4xl px-5 sm:px-8 lg:px-10 text-center">
           <Reveal>
             <h2 className="font-display text-4xl lg:text-5xl font-bold tracking-tightest text-white">
-              Ready to manage your information <span className="gradient-brand-text">your way?</span>
+              Ready to operate the <span className="gradient-brand-text">refreshed way?</span>
             </h2>
           </Reveal>
           <Reveal delay={1}>
             <p className="mt-6 text-lg text-navy-200 max-w-2xl mx-auto">
-              Bring your information together, understand it better and get more value from what you already have.
+              Tell us about your business and we'll show you how the Minchi ecosystem fits the way you work — no technical knowledge needed.
             </p>
           </Reveal>
           <Reveal delay={2}>
-            <div className="mt-10">
+            <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 to="/contact"
-                className="group inline-flex items-center gap-2 rounded-full gradient-brand px-8 py-4 text-sm font-semibold text-white transition-all duration-300 hover:gap-3 hover:shadow-[0_16px_40px_-12px_rgba(255,92,26,0.5)]"
+                className="group inline-flex items-center gap-2 rounded-full gradient-brand px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:gap-3 hover:shadow-[0_16px_40px_-12px_rgba(255,92,26,0.5)]"
               >
-                Get Started with Minchi
+                Partner with Minchi
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+              </Link>
+              <Link
+                to="/serve"
+                className="group inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:gap-3 hover:bg-white/5"
+              >
+                Explore Our Ecosystem
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
               </Link>
             </div>
-          </Reveal>
-          <Reveal delay={3}>
-            <p className="mt-12 text-xs font-semibold uppercase tracking-[0.2em] text-navy-300">
-              Minchi HQ — Business. Refreshed.
-            </p>
           </Reveal>
         </div>
       </section>
