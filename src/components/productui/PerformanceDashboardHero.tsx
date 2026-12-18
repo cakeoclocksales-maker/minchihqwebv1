@@ -44,8 +44,8 @@ export default function PerformanceDashboardHero() {
   return (
     <div className="performance-hero relative mx-auto w-full max-w-[680px] pb-3 sm:pb-7">
       <div className="absolute left-1/2 top-1/2 h-[76%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-yellow/15 blur-3xl" aria-hidden />
-      <div className="performance-tablet relative z-10 overflow-hidden rounded-[24px] border-[7px] border-navy-900 bg-white shadow-[0_34px_70px_-28px_rgba(21,22,42,0.5)] sm:rounded-[34px] sm:border-[10px]">
-        <div className="flex min-h-[390px] bg-white sm:min-h-[500px]">
+      <div className="performance-tablet relative z-10 aspect-[1280/922] overflow-hidden rounded-[24px] border-[7px] border-navy-900 bg-white shadow-[0_34px_70px_-28px_rgba(21,22,42,0.5)] sm:rounded-[34px] sm:border-[10px]">
+        <div className="flex h-full bg-white">
           <aside className="hidden w-[24%] shrink-0 border-r border-navy-100 bg-[#fbfbfc] px-3 py-6 sm:block sm:px-4 sm:py-8">
             <img src="/Minchi_Logo.png" alt="Minchi" className="mx-auto mb-10 h-7 w-12 object-contain object-left sm:mx-0 sm:mb-12 sm:h-9 sm:w-20" />
             <nav className="space-y-2" aria-label="Dashboard sections">
@@ -131,9 +131,9 @@ export default function PerformanceDashboardHero() {
         </div>
       </div>
 
-      <div className="performance-phone absolute -bottom-1 right-[1%] z-20 w-[27%] rotate-[3deg] drop-shadow-[0_24px_24px_rgba(21,22,42,0.32)] sm:-bottom-4 sm:right-[0%] sm:w-[29%]">
-        <div className="overflow-hidden rounded-[22px] border-[5px] border-navy-900 bg-white sm:rounded-[28px] sm:border-[7px]">
-          <div className="bg-white px-2.5 pb-3 pt-4 sm:px-3.5 sm:pb-4 sm:pt-5">
+      <div className="performance-phone absolute -bottom-1 right-[1%] z-20 aspect-[768/1536] w-[27%] rotate-[3deg] drop-shadow-[0_24px_24px_rgba(21,22,42,0.32)] sm:-bottom-4 sm:right-[0%] sm:w-[29%]">
+        <div className="flex h-full flex-col overflow-hidden rounded-[22px] border-[5px] border-navy-900 bg-white sm:rounded-[28px] sm:border-[7px]">
+          <div className="min-h-0 flex-1 overflow-hidden bg-white px-2.5 pb-3 pt-4 sm:px-3.5 sm:pb-4 sm:pt-5">
             <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-navy-900 sm:mb-4" />
             <p className="text-[7px] font-bold tracking-[-0.04em] text-navy-900 sm:text-[9px]">Good evening, Kasun</p>
             <p className="mt-0.5 text-[5px] text-navy-500 sm:text-[6px]">Your business performance today</p>
