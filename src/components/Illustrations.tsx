@@ -1131,3 +1131,34 @@ export function WorkHeroIllustration({ className = '' }: { className?: string })
     </svg>
   );
 }
+
+export function IoTHeroIllustration({ className = '' }: { className?: string }) {
+  const sensors = [
+    { x: 80, y: 78, label: 'Temperature' },
+    { x: 420, y: 78, label: 'Energy' },
+    { x: 80, y: 282, label: 'Occupancy' },
+    { x: 420, y: 282, label: 'Access' },
+  ];
+
+  return (
+    <svg viewBox="0 0 500 360" className={className} fill="none" role="img" aria-label="Connected sensors sending operational data to Minchi">
+      <Defs />
+      <circle cx="250" cy="180" r="76" fill={`url(#${G})`} opacity="0.07" className="animate-pulse-soft" />
+      {sensors.map((sensor, index) => (
+        <g key={sensor.label}>
+          <line x1={sensor.x} y1={sensor.y} x2="250" y2="180" stroke="#15162A" strokeOpacity="0.08" strokeWidth="1.25" />
+          <line x1={sensor.x} y1={sensor.y} x2="250" y2="180" stroke={`url(#${G})`} strokeWidth="2" strokeLinecap="round" strokeDasharray="10 150" className="animate-flow-comet" style={{ animationDelay: `${index * 0.7}s` }} />
+          <g transform={`translate(${sensor.x}, ${sensor.y})`}>
+            <rect x="-62" y="-20" width="124" height="40" rx="20" fill="white" stroke="#15162A" strokeOpacity="0.12" strokeWidth="1.25" filter="url(#minchi-soft)" />
+            <circle cx="-43" cy="0" r="5" fill={`url(#${G})`} />
+            <text x="-31" y="4" fill="#2E3454" style={{ fontSize: '11px', fontWeight: 600, fontFamily: fontBody }}>{sensor.label}</text>
+          </g>
+        </g>
+      ))}
+      <circle cx="250" cy="180" r="48" fill="#15162A" filter="url(#minchi-soft)" />
+      <circle cx="250" cy="180" r="58" fill="none" stroke={`url(#${G})`} strokeWidth="1.25" opacity="0.5" />
+      <image href="/Minchi_Logo.png" x="225" y="151" width="50" height="50" preserveAspectRatio="xMidYMid meet" />
+      <text x="250" y="252" textAnchor="middle" fill="#9BA1BA" style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.18em', fontFamily: fontDisplay }}>CONNECTED OPERATIONS</text>
+    </svg>
+  );
+}

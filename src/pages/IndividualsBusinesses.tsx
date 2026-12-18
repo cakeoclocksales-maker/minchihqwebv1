@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import {
-  ArrowRight, Check, LayoutGrid, UserCheck, Clock3, HandHeart, User, Store,
+  ArrowRight, LayoutGrid, UserCheck, Clock3, HandHeart, User, Store,
   Hotel, UtensilsCrossed, Palmtree, Network, LineChart, FolderTree, Lightbulb, FolderKanban,
 } from 'lucide-react';
 import PageHero from '../components/PageHero';

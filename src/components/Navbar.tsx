@@ -1,6 +1,6 @@
 import { useEffect, useState, type ComponentType } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowRight, ChevronDown, LayoutGrid, Building2, Sparkles, BadgeCheck, Link2, Users, Compass, HelpCircle, Info, Briefcase, Mail } from 'lucide-react';
+import { Menu, X, ArrowRight, ChevronDown, LayoutGrid, Building2, Sparkles, BadgeCheck, Link2, Users, Compass, Info, Briefcase, Mail } from 'lucide-react';
 import Logo from './Logo';
 
 const solutions = [

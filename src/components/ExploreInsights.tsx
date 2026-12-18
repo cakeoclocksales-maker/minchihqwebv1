@@ -4,7 +4,6 @@ import {
   ArrowRight,
   ArrowDownRight,
   ArrowUpRight,
-  Sparkles,
   TrendingUp,
   TriangleAlert,
 } from 'lucide-react';
